@@ -4,4 +4,4 @@ Some codes about the studies of the spanning cuts consistency problem in IBP red
 
 HiddenRelations.wl: To find hidden relations (currently only linear ones) using Lee-Pomeransky representation.
 
-derivation-1.wl: Derivations of equations/statements in the paper.
+Derivations-1.wl: Derivations of equations/statements in the paper.
