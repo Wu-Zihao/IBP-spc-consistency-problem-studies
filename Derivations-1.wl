@@ -384,11 +384,11 @@ Limit[IntBu12,y->-Infinity]
 
 
 
-(* ::Section::Closed:: *)
+(* ::Section:: *)
 (*3. The two-loop dbox with massive propagators*)
 
 
-(* ::Subsection::Closed:: *)
+(* ::Subsection:: *)
 (*3.1 Define family*)
 
 
@@ -420,23 +420,23 @@ Kinematics=Join[#^2->0&/@{p1,p2,p4},
 
 
 
-(* ::Subsection::Closed:: *)
+(* ::Subsection:: *)
 (*3.2 Linear hidden relations*)
 
 
-GenerateUF[Propagators,{l1,l2},Kinematics,x];
+GenerateUF[Propagators,{l1,l2},Kinematics];
 Gpol=%[[1]]+%[[2]];(*Lee-Pomeransky pol.*)
 
 
 (*All sectors with hidden relations*)
 sectors=Subsets[Range[Length[Propagators]]];
-nzsectors=Select[sectors,ZeroSectorQ[Gpol,#,x]===False&];
-Select[nzsectors,FindLinearHiddenRelations[Gpol,#,x]=!={}&]
+nzsectors=Select[sectors,ZeroSectorQ[Gpol,#]===False&];
+Select[nzsectors,FindLinearHiddenRelations[Gpol,#]=!={}&]
 %//Length
 
 
 (*Selected representative sectors with hidden relations*)
-FindLinearHiddenRelations[Gpol,#,x]&/@{
+FindLinearHiddenRelations[Gpol,#]&/@{
 {1,2,4},
 {2,3,4,5},
 {1,2,6,7},
@@ -444,11 +444,11 @@ FindLinearHiddenRelations[Gpol,#,x]&/@{
 }
 
 
-(* ::Section::Closed:: *)
+(* ::Section:: *)
 (*4. The two-loop bubble-triangle example with massive external lines *)
 
 
-(* ::Subsection:: *)
+(* ::Subsection::Closed:: *)
 (*4.1 Define propagators*)
 
 
@@ -466,7 +466,7 @@ P5=SP[ml2+p];
 {bD1,bD3}={P1,P3}+I{eta1,eta3};
 
 
-(* ::Subsection:: *)
+(* ::Subsection::Closed:: *)
 (*4.2 IBP example without mirroring*)
 
 
@@ -496,3 +496,20 @@ intOverVecL1=Integrate[intOverL10Refined*l1*l1^(d-3)*Omega[d-1],{l1,0,Infinity},
 
 
 I1120=intOverVecL1*(-2s^((d-4)/2))Gamma[2-d/2]//FullSimplify
+
+
+(* ::Subsection:: *)
+(*4.4 There is no linear hidden relations found for the sector*)
+
+
+(*In this section l1 l2 p stands for Minkowskian vectors*)
+Propagators=#^2&/@{
+	l1,l1+p,l2,l1+l2,l2+p
+}-{0,mm,s,s,0}
+
+
+GenerateUF[Propagators,{l1,l2},{p^2->s}];
+Gpol=%[[1]]+%[[2]];(*Lee-Pomeransky pol.*)
+
+
+FindLinearHiddenRelations[Gpol,{1,2,3,4}]
