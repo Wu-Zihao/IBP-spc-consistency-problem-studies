@@ -1,6 +1,7 @@
 (* ::Package:: *)
 
 Protect[X]
+Protect[P]
 GenerateUF[propagators_,loops_,kineticConditions_,head_]:=Module[{xs,U,F,A,b,c,coefficients},
 	xs=Table[head[i],{i,Length[propagators]}];
 	coefficients=CoefficientArrays[xs.propagators,loops];
@@ -17,10 +18,11 @@ GenerateUF[propagators_,loops_,kineticConditions_,head_]:=Module[{xs,U,F,A,b,c,c
 GenerateUF[propagators_,loops_,kineticConditions_]:=GenerateUF[propagators,loops,kineticConditions,X]
 
 
-FindLinearHiddenRelations[Gpol_,sector_,head_]:=Module[{xs,dG,dGCrs,termIndices,M,ns,Gs,xsall},
+FindLinearHiddenRelations[Gpol_,sector_,head_,headp_]:=Module[{xs,dG,dGCrs,termIndices,M,ns,Gs,xsall,ps},
 	xsall=Select[Variables[Gpol],Head[#]===head&];
 	Gs=Gpol/.(#->0&/@Complement[xsall,head/@sector]);
 	xs=Select[Variables[Gs],Head[#]===head&];
+	ps=xs/.head->headp;
 	If[xs==={},Return[{}]];
 	dG=D[Gs,#]&/@xs;
 	dGCrs=CoefficientRules[#,xs]&/@dG;
@@ -40,11 +42,11 @@ FindLinearHiddenRelations[Gpol_,sector_,head_]:=Module[{xs,dG,dGCrs,termIndices,
 		{j,Length[termIndices]}
 	];
 	ns=NullSpace[Transpose[M]];
-	#.xs&/@ns
+	#.ps&/@ns
 			
 ]
 
-FindLinearHiddenRelations[Gpol_,sector_]:=FindLinearHiddenRelations[Gpol,sector,X]
+FindLinearHiddenRelations[Gpol_,sector_]:=FindLinearHiddenRelations[Gpol,sector,X,P]
 
 
 ZeroSectorQ[Gpol_,sector_,head_]:=Module[{xsall,Gs,xs,scaling,linearEquation,coefficentlist,scalingResult,k,eqns},
